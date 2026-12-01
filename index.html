@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b8d9f8">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#b8d9f8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#b8d9f8">
+<title>RODNEY</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{
+  --bg:#ffffff;
+  --track:#d6ebff;
+  --accent:#7ec8ff;
+  --accent-deep:#4aa3e8;
+  --yellow:#ffe9a8;
+  --yellow-deep:#f5d76e;
+  --ink:#0d1b2a;
+  --ease:cubic-bezier(.22,1,.36,1);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)
+}
+html,body{background:var(--bg)}
+body{
+  color:var(--ink);
+  font-family:'Helvetica Neue',Inter,system-ui,sans-serif;
+  overflow-x:hidden;
+  -webkit-tap-highlight-color:transparent;
+  min-height:100vh;
+  position:relative
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0 0 auto 0;
+  height:min(52vh,420px);
+  background:linear-gradient(180deg,
+    #b8d9f8 0%,
+    #cfe6fb 28%,
+    #e8f3fc 58%,
+    rgba(255,255,255,0.85) 82%,
+    rgba(255,255,255,0) 100%);
+  pointer-events:none;
+  z-index:0
+}
+main{position:relative;z-index:1}
+.disp{font-family:'Arial Black','Helvetica Neue',sans-serif;letter-spacing:-.02em}
+.noscroll{scrollbar-width:none}.noscroll::-webkit-scrollbar{display:none}
+.rise{opacity:0;transform:translateY(24px);animation:rise .9s var(--ease) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.pane>*{opacity:0;transform:translateY(18px) scale(.98);animation:rise .7s var(--ease) forwards}
+.card{transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 36px -18px rgba(74,163,232,.35)}
+.btn{transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 26px -14px rgba(74,163,232,.4)}
+.btn:active{transform:scale(.97)}
+.shimmer{position:relative;overflow:hidden;isolation:isolate}
+.shimmer::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(126,200,255,.35) 50%,transparent 62%);transform:translateX(-120%);animation:shim 3.8s var(--ease) infinite}
+.shimmer:nth-child(2)::after{animation-delay:.6s}
+@keyframes shim{0%{transform:translateX(-120%)}60%,100%{transform:translateX(120%)}}
+.shot{transition:transform .5s var(--ease)}.slide:hover .shot{transform:scale(1.02)}
+.dot{transition:width .5s var(--ease),background .5s var(--ease)}
+.nav{transition:transform .4s var(--ease),opacity .4s var(--ease)}.nav:hover{transform:scale(1.1)}.nav:active{transform:scale(.92)}
+.burst{transform-origin:12px 28px;animation:idle 3.2s var(--ease) infinite}
+.burst line{
+  stroke:#7ec8ff;
+  stroke-width:2.8;
+  stroke-linecap:round;
+  transform-box:fill-box;
+  transform-origin:center;
+  opacity:.9
+}
+.burst.go line{animation:zap .55s var(--ease) both}
+.burst.go line:nth-child(2){animation-delay:.06s}
+.burst.go line:nth-child(3){animation-delay:.12s}
+.burst.go line:nth-child(4){animation-delay:.05s}
+@keyframes zap{
+  0%{stroke-dashoffset:16;opacity:0;transform:scale(.4)}
+  45%{opacity:1}
+  100%{stroke-dashoffset:0;opacity:.95;transform:scale(1)}
+}
+@keyframes idle{
+  0%,100%{transform:rotate(0) scale(1)}
+  50%{transform:rotate(8deg) scale(1.08)}
+}
+.ring{animation:pop 1s var(--ease) both}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.ico{transition:transform .6s var(--ease)}.btn:hover .ico{transform:rotate(-8deg) scale(1.08)}
+.check path{stroke-dasharray:24;stroke-dashoffset:24;animation:ck 1s .6s var(--ease) forwards}
+@keyframes ck{to{stroke-dashoffset:0}}
+.dl-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  margin-top:.75rem;width:100%;padding:.55rem 1rem;
+  border-radius:9999px;font-size:.8rem;font-weight:600;
+  background:var(--accent);
+  color:#0d1b2a;border:none;cursor:pointer;
+  box-shadow:none;
+  transition:transform .3s var(--ease),filter .3s var(--ease),background .3s var(--ease);
+  text-decoration:none
+}
+.dl-btn:hover{filter:brightness(1.06);background:var(--accent-deep)}
+.dl-btn:active{transform:scale(.98)}
+.dl-btn svg{flex-shrink:0}
+.pill-track{background:var(--track)}
+.profile-card{
+  background:#fff;
+  border-radius:1.5rem;
+  box-shadow:0 8px 32px -12px rgba(20,60,120,.12);
+  overflow:hidden
+}
+.profile-banner{
+  height:88px;
+  background:linear-gradient(135deg,#b8d9f8 0%,#7ec8ff 45%,#ffe9a8 100%)
+}
+.stat-pill{
+  background:#f4f8fc;
+  border-radius:9999px;
+  padding:.35rem .85rem;
+  font-size:.72rem;
+  font-weight:600;
+  color:#3a4a5c
+}
+.chip{
+  display:inline-flex;align-items:center;gap:.35rem;
+  background:#f0f7ff;color:#2a5a8a;
+  font-size:.7rem;font-weight:600;
+  padding:.28rem .65rem;border-radius:9999px
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise,.pane>*{opacity:1;transform:none}.check path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<main class="mx-auto w-full max-w-[460px] px-4 pb-16 pt-10 md:max-w-3xl md:px-8 md:pt-14 lg:max-w-5xl">
+
+  <header class="text-center">
+    <div class="ring mx-auto h-28 w-28 overflow-hidden rounded-full shadow-lg md:h-36 md:w-36" id="avatar"></div>
+    <h1 class="disp rise mt-4 text-3xl tracking-wide md:text-4xl" style="animation-delay:.1s">RODNEY</h1>
+    <p class="rise mt-1 text-sm text-black/60 md:text-base" style="animation-delay:.18s">Developer · UI Designer · Freelancer</p>
+
+    <div class="rise relative mx-auto mt-6 w-60 md:w-72" style="animation-delay:.26s">
+      <div class="relative flex rounded-full p-1.5 ring-1 ring-black/5 pill-track">
+        <span id="pill" class="absolute inset-y-1.5 left-1.5 w-[calc(50%-6px)] rounded-full bg-white shadow-md transition-transform duration-500" style="transition-timing-function:var(--ease);transform:translateX(100%)"></span>
+        <button data-tab="links" class="relative z-10 w-1/2 rounded-full py-2.5 text-base font-semibold">Hire me!</button>
+        <button data-tab="apps" class="relative z-10 w-1/2 rounded-full py-2.5 text-base font-semibold">Apps</button>
+      </div>
+      <svg id="burst" class="burst pointer-events-none absolute -right-8 -top-5" width="44" height="44" viewBox="0 0 44 44" fill="none">
+        <line x1="14" y1="26" x2="10" y2="12" stroke-dasharray="16" stroke-dashoffset="0"/>
+        <line x1="16" y1="24" x2="26" y2="8"  stroke-dasharray="16" stroke-dashoffset="0"/>
+        <line x1="18" y1="28" x2="34" y2="22" stroke-dasharray="16" stroke-dashoffset="0"/>
+        <line x1="15" y1="30" x2="22" y2="36" stroke-dasharray="12" stroke-dashoffset="0"/>
+      </svg>
+    </div>
+  </header>
+
+  <div id="panes" class="mt-8 md:mt-10"></div>
+</main>
+
+<script>
+/* ===== EDIT ME ===== */
+const PROFILE_SRC='https://pbs.twimg.com/profile_images/2103618634106957825/ElaioOv5.jpg';
+const PROFILE={
+  name:'Rodney',
+  handle:'@rodneythedev',
+  title:'Developer · UI Designer · Freelancer',
+  bio:'Building Mach · Open to collaborating. Have a project? DM for consultation.',
+  location:'Federal Capital Territory',
+  website:'https://getmach.cloud',
+  followers:'1.5K',
+  following:'2K',
+  posts:'1.1K',
+  avatar:PROFILE_SRC
+};
+/* Paste APK / download links into downloadUrl for each app */
+const apps = [
+  {
+    "name": "NoPay",
+    "cat": "Fintech · Day 1",
+    "c": "#1a73e8",
+    "v": "dash",
+    "disc": "Parody recreation inspired by Opay UI. Educational only — not affiliated with Opay.",
+    "shots": [
+      "https://pbs.twimg.com/media/HYQ2BNlWwAATcQY.jpg",
+      "https://pbs.twimg.com/media/HYQ2B3oX0AAJLBv.jpg",
+      "https://pbs.twimg.com/media/HYQ2CdDXwAAGy9Q.jpg",
+      "https://pbs.twimg.com/media/HYQ2C71WgAAalsD.jpg"
+    ],
+    "downloadUrl": ""
+  },
+  {
+    "name": "Palmpayn't",
+    "cat": "Fintech · Day 2",
+    "c": "#00a86b",
+    "v": "dash",
+    "disc": "Visual recreation of Palmpay UI. Educational only — not affiliated with Palmpay.",
+    "shots": [
+      "https://pbs.twimg.com/media/HYWbsmbXUAAk_xI.jpg",
+      "https://pbs.twimg.com/media/HYWbtNLWwAAKw7Z.jpg",
+      "https://pbs.twimg.com/media/HYWbtqEW0AAPWKu.jpg",
+      "https://pbs.twimg.com/media/HYWbuLGXoAASHma.jpg"
+    ],
+    "downloadUrl": ""
+  },
+  {
+    "name": "Whogopay",
+    "cat": "Fintech · Day 1",
+    "c": "#6d4df2",
+    "v": "dash",
+    "disc": "Fintech prototype. UI inspired by Behance concepts. Built with Claude + Mach.",
+    "shots": [
+      "https://pbs.twimg.com/media/HYSSKXaXIAAuLl1.jpg",
+      "https://pbs.twimg.com/media/HYSSK13XUAA6xDw.jpg",
+      "https://pbs.twimg.com/media/HYSSLVhXIAAK_I5.jpg",
+      "https://pbs.twimg.com/media/HYSSL5OWAAABipP.jpg"
+    ],
+    "downloadUrl": ""
+  }
+];
+
+const links = [
+  { "name": "WhatsApp", "href": "https://wa.me/2347065759433", "k": "wa" },
+  { "name": "X", "href": "https://x.com/rodneythedev", "k": "x" },
+  { "name": "Mach", "href": "https://getmach.cloud", "k": "mach" }
+];
+/* =================== */
+
+document.getElementById('avatar').innerHTML=
+`<img src="${PROFILE.avatar}" alt="Rodney" class="h-full w-full object-cover" onerror="this.parentElement.innerHTML='<svg viewBox=\'0 0 100 100\' class=\'h-full w-full\'><defs><linearGradient id=\'ag\' x1=\'0\' y1=\'0\' x2=\'1\' y2=\'1\'><stop offset=\'0\' stop-color=\'#a8d4f8\'/><stop offset=\'1\' stop-color=\'#4aa3e8\'/></linearGradient></defs><rect width=\'100\' height=\'100\' fill=\'url(%23ag)\'/><text x=\'50\' y=\'66\' text-anchor=\'middle\' font-family=\'Arial Black,Arial,sans-serif\' font-size=\'52\' fill=\'#fff\'>R</text></svg>'">`;
+
+function shot(c,v,n){
+ let b='';
+ if(v==='chat'){for(let i=0;i<5;i++){const r=(i+n)%2;b+=`<rect x="${r?32:8}" y="${36+i*28}" width="${r?50:46}" height="${16+((i+n)%3)*3}" rx="8" fill="${r?c:'#e6ebf0'}"/>`}}
+ else if(v==='feed'){for(let i=0;i<3;i++){b+=`<circle cx="14" cy="${44+i*50}" r="6" fill="#cfd8e3"/><rect x="25" y="${38+i*50}" width="${34+n*4}" height="5" rx="2.5" fill="#cfd8e3"/><rect x="25" y="${48+i*50}" width="56" height="${(i+n)%2?24:14}" rx="3" fill="#eef2f6"/>`}}
+ else{b+=`<rect x="8" y="36" width="74" height="${38+n*4}" rx="8" fill="${c}"/>`;for(let i=0;i<6;i++)b+=`<rect x="${10+i*12}" y="${170-(10+((i*7+n*11)%9)*9)}" width="8" height="${10+((i*7+n*11)%9)*9}" rx="3" fill="${c}" opacity=".35"/>`}
+ return `<svg viewBox="0 0 90 195" class="h-full w-full"><rect width="90" height="195" fill="#fff"/><rect width="90" height="26" fill="${c}"/><rect x="8" y="10" width="${26+n*5}" height="6" rx="3" fill="#fff" opacity=".85"/>${b}<rect x="30" y="187" width="30" height="3" rx="1.5" fill="#cbd3dc"/></svg>`;
+}
+const shotEl=(a,i)=>`<div class="shot aspect-[9/19.5] w-full overflow-hidden rounded-[1.4rem] bg-white shadow-md ring-1 ring-black/10">${a.shots[i]?`<img src="${a.shots[i]}" alt="${a.name} screenshot ${i+1}" loading="lazy" class="h-full w-full object-cover">`:shot(a.c,a.v,i)}</div>`;
+
+const chev=d=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const dlIcon=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 19h14"/></svg>`;
+const appCard=a=>`<article class="card rounded-3xl bg-white p-3 shadow-sm">
+ <div class="relative">
+  <div class="slider noscroll flex cursor-grab snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth rounded-2xl">${a.shots.map((_,i)=>`<div class="slide w-[56%] flex-none snap-start sm:w-[46%]">${shotEl(a,i)}</div>`).join('')}</div>
+  <button class="nav prev absolute left-1 top-1/2 hidden h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-white/95 shadow-lg md:grid" aria-label="Previous">${chev('M15 5l-7 7 7 7')}</button>
+  <button class="nav next absolute right-1 top-1/2 hidden h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-white/95 shadow-lg md:grid" aria-label="Next">${chev('M9 5l7 7-7 7')}</button>
+ </div>
+ <div class="dots mt-3 flex justify-center gap-1.5">${a.shots.map(()=>'<span class="dot h-1.5 w-1.5 rounded-full bg-black/20"></span>').join('')}</div>
+ <h3 class="mt-3 text-center text-base font-bold">${a.name}</h3>
+ <p class="text-center text-xs text-black/50">${a.cat}</p>
+ ${a.disc?`<p class="mx-auto mt-2 max-w-[28ch] text-center text-[11px] leading-snug text-black/45">${a.disc}</p>`:''}
+ <a href="${a.downloadUrl||'#'}" target="_blank" rel="noopener noreferrer" class="dl-btn"${a.downloadUrl?' download':''}>${dlIcon} Download</a>
+</article>`;
+
+const icons={
+ wa:`<svg viewBox="0 0 48 48" class="ico h-full w-full"><rect width="48" height="48" rx="11" fill="#25d366"/><path d="M24 10.5a13.5 13.5 0 00-11.6 20.4L10.7 37l6.3-1.7A13.5 13.5 0 1024 10.5z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M19.2 18c.4-.8 1-.8 1.4-.8l.9 2.1c-.2.5-.8 1-.9 1.4.9 1.8 2.4 3.2 4.4 4.1.4-.5.8-1.1 1.2-1.3l2.2 1c.1.7-.3 1.8-1.1 2.3-1.3.8-3.5.3-5.8-1.5-2.2-1.7-3.7-4.4-3.6-6 0-.7.1-1.2.8-1.5z" fill="#fff"/></svg>`,
+ x:`<svg viewBox="0 0 48 48" class="ico h-full w-full"><rect width="48" height="48" rx="11" fill="#000"/><path d="M13 12h6.5l5.8 8 6.8-8H35l-8.8 10.4L36 36h-6.5l-6.2-8.5L16 36h-3.1l9.2-10.9z" fill="#fff"/></svg>`,
+ mach:`<svg viewBox="0 0 48 48" class="ico h-full w-full"><rect width="48" height="48" rx="11" fill="#4aa3e8"/><text x="24" y="30" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="16" fill="#fff">M</text></svg>`
+};
+
+const profilePane=()=>`
+<div class="pane mx-auto max-w-md">
+  <div class="profile-card">
+    <div class="profile-banner"></div>
+    <div class="relative px-5 pb-6 -mt-10">
+      <img src="${PROFILE.avatar}" alt="${PROFILE.name}" class="h-20 w-20 rounded-2xl object-cover ring-4 ring-white shadow-md bg-white" />
+      <div class="mt-3">
+        <h2 class="text-xl font-bold tracking-tight">${PROFILE.name}</h2>
+        <p class="text-sm text-black/50">${PROFILE.handle}</p>
+        <p class="mt-1 text-sm font-medium text-black/70">${PROFILE.title}</p>
+      </div>
+      <p class="mt-3 text-[15px] leading-relaxed text-black/65">${PROFILE.bio}</p>
+      <div class="mt-3 flex flex-wrap gap-2">
+        <span class="chip">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2C8 2 5 5.5 5 9.5c0 5 7 12.5 7 12.5s7-7.5 7-12.5C19 5.5 16 2 12 2z"/><circle cx="12" cy="9.5" r="2.2"/></svg>
+          ${PROFILE.location}
+        </span>
+        <a href="${PROFILE.website}" target="_blank" rel="noopener" class="chip hover:bg-[#e0efff]">getmach.cloud ↗</a>
+      </div>
+      <div class="mt-4 flex flex-wrap gap-2">
+        <span class="stat-pill">${PROFILE.followers} followers</span>
+        <span class="stat-pill">${PROFILE.following} following</span>
+        <span class="stat-pill">${PROFILE.posts} posts</span>
+      </div>
+      <div class="mt-5 grid grid-cols-3 gap-3">
+        ${links.map(l=>`<a href="${l.href}" target="_blank" rel="noopener noreferrer" class="btn shimmer flex flex-col items-center gap-2 rounded-2xl bg-[#f7fafc] px-2 py-4 ring-1 ring-black/5">
+          <span class="block h-12 w-12 overflow-hidden rounded-xl shadow-sm">${icons[l.k]}</span>
+          <span class="text-xs font-semibold">${l.name}</span>
+        </a>`).join('')}
+      </div>
+      <a href="https://wa.me/2347065759433" target="_blank" rel="noopener" class="dl-btn mt-5" style="background:linear-gradient(135deg,#ffe9a8 0%,#f5d76e 100%);color:#0d1b2a">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Message on WhatsApp
+      </a>
+    </div>
+  </div>
+  <p class="mt-5 text-center text-xs text-black/40">Open to app design, UI recreation &amp; full builds</p>
+</div>`;
+
+const panes={
+  apps:()=>`<div class="pane grid gap-4 sm:grid-cols-2 lg:grid-cols-3">${apps.map(appCard).join('')}</div>`,
+  links:profilePane
+};
+
+function initSliders(){
+ document.querySelectorAll('.slider').forEach(s=>{
+  const card=s.closest('article'),dots=[...card.querySelectorAll('.dot')];
+  const step=()=>s.children[1]?s.children[1].offsetLeft-s.children[0].offsetLeft:s.clientWidth;
+  const upd=()=>{const i=Math.min(dots.length-1,Math.round(s.scrollLeft/step()));dots.forEach((d,j)=>{d.style.width=j===i?'18px':'6px';d.style.background=j===i?'#7ec8ff':'rgba(0,0,0,.2)'})};
+  s.addEventListener('scroll',upd,{passive:true});upd();
+  card.querySelector('.prev').onclick=()=>s.scrollBy({left:-step()});
+  card.querySelector('.next').onclick=()=>s.scrollBy({left:step()});
+  let down=false,sx=0,sl=0;
+  s.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl=s.scrollLeft;s.style.scrollBehavior='auto';s.style.scrollSnapType='none';s.style.cursor='grabbing'});
+  addEventListener('pointermove',e=>{if(down)s.scrollLeft=sl-(e.clientX-sx)});
+  addEventListener('pointerup',()=>{if(!down)return;down=false;s.style.scrollSnapType='';s.style.scrollBehavior='';s.style.cursor='';s.scrollTo({left:Math.round(s.scrollLeft/step())*step()})});
+ });
+}
+
+const pane=document.getElementById('panes'),pill=document.getElementById('pill'),burst=document.getElementById('burst');
+function setTab(t,tap){
+ pane.innerHTML=panes[t]();
+ pane.querySelectorAll('.pane>*').forEach((el,i)=>el.style.animationDelay=(i*.09)+'s');
+ pill.style.transform=t==='links'?'translateX(0)':'translateX(100%)';
+ document.querySelectorAll('[data-tab]').forEach(b=>b.style.opacity=b.dataset.tab===t?1:.7);
+ if(t==='apps')initSliders();
+ if(tap){burst.classList.remove('go');void burst.getBoundingClientRect();burst.classList.add('go')}
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab,true)));
+setTab('apps');
+</script>
+</body>
+</html>
